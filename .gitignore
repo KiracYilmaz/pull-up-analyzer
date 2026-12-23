@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Videos
+*.MOV
+*.mov
+*.mp4
+
+# Modellgewichte
+*.pt
