@@ -1,3 +1,5 @@
+"""Show a video with the detected pose drawn on each frame."""
+
 import cv2 as cv
 from matplotlib import pyplot as plt
 from ultralytics import YOLO

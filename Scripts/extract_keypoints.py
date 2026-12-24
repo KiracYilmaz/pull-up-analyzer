@@ -1,3 +1,8 @@
+"""Run pose estimation on a video and save all keypoints to a .npy file.
+
+Output shape: (frames, 17, 3) with x, y and confidence per keypoint.
+"""
+
 import cv2 as cv
 import numpy as np
 from ultralytics import YOLO
