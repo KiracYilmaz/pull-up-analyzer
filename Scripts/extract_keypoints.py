@@ -22,4 +22,7 @@ while True:
 
 src.release()
 
-print(f"Frames processed: {len(all_keypoints)}")
+keypoint_array = np.array(all_keypoints)
+np.save("Resources/pullup_keypoints.npy", keypoint_array)
+
+print(f"Saved {keypoint_array.shape} to Resources/pullup_keypoints.npy")
