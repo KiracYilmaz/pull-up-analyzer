@@ -27,6 +27,9 @@ for y in shoulder_y:
 print(f"Pulls counted: {pull_count}")
 
 plt.plot(shoulder_y)
+plt.axhline(UP_THRESHOLD, color="green", linestyle="--", label="up threshold")
+plt.axhline(DOWN_THRESHOLD, color="red", linestyle="--", label="down threshold")
+plt.legend()
 plt.gca().invert_yaxis()             
 plt.xlabel("frame")
 plt.ylabel("average shoulder y")
