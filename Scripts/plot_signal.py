@@ -1,10 +1,12 @@
-"""Load saved keypoints and plot the shoulder height over time."""
+"""Load saved keypoints and plot the shoulders, ears, wrists height over time."""
 
 import matplotlib.pyplot as plt
 import numpy as np
 
 UP_THRESHOLD = 2100
 DOWN_THRESHOLD = 2300
+
+HEAD_ABOVE_BAR_MIN = 210  # hand-picked from one video, replace with calibration later
 
 pull_count = 0
 is_up = False
@@ -22,12 +24,12 @@ shoulder_y = (left_shoulder_y + right_shoulder_y)/2
 ear_y = (keypoints[:, 3, 1] + keypoints[:, 4, 1])/2
 wrist_y = (keypoints[:, 9, 1] + keypoints[:, 10, 1])/2
 
-# Count a pull each time the shoulders go above the upper line and back below the lower line
+# Count a pull each time the shoulders go above the upper threshold and back below the lower threshold
 for frame, y in enumerate(shoulder_y):
-    if not is_up and y < UP_THRESHOLD:  # crossed the upper line
+    if not is_up and y < UP_THRESHOLD:  # crossed the upper threshold
         is_up = True
         start_frame = frame
-    if is_up and y > DOWN_THRESHOLD:    # back below the lower line
+    if is_up and y > DOWN_THRESHOLD:    # back below the lower threshold
         is_up = False
         pull_count += 1
         pulls.append((start_frame, frame))
@@ -35,7 +37,27 @@ for frame, y in enumerate(shoulder_y):
 print(pulls)
 print(f"Pulls counted: {pull_count}")
 
+# For each pull, check if it was a full rep or not
+for pull in pulls:
+    start = pull[0]
+    end = pull[1]
 
+    ears_in_pull = ear_y[start:end]     # ear values from the beginning frame of the pull up until the end frame
+    highest_ear = min(ears_in_pull)
+
+    wrist_in_pull = wrist_y[start:end]
+    bar_height = np.mean(wrist_in_pull)     # average height of the pull up bar
+
+    required_height = bar_height - HEAD_ABOVE_BAR_MIN
+
+    if highest_ear < required_height:
+        result = "full rep"
+        reason = "ears clearly above the bar"
+    else:
+        result = "too low"
+        reason = "ears not high enough above the bar"
+
+    print(f"Pull {start}-{end}: {result} ({reason})")
 
 plt.plot(shoulder_y, label="shoulders")
 plt.plot(ear_y, label="ears")
