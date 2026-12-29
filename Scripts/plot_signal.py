@@ -24,12 +24,15 @@ shoulder_y = (left_shoulder_y + right_shoulder_y)/2
 ear_y = (keypoints[:, 3, 1] + keypoints[:, 4, 1])/2
 wrist_y = (keypoints[:, 9, 1] + keypoints[:, 10, 1])/2
 
+hip_y = (keypoints[:, 11, 1] + keypoints[:, 12, 1])/2
+torso_length = hip_y - shoulder_y
+
 # Count a pull each time the shoulders go above the upper threshold and back below the lower threshold
 for frame, y in enumerate(shoulder_y):
     if not is_up and y < UP_THRESHOLD:  # crossed the upper threshold
         is_up = True
         start_frame = frame
-    if is_up and y > DOWN_THRESHOLD:    # back below the lower threshold
+    elif is_up and y > DOWN_THRESHOLD:    # back below the lower threshold
         is_up = False
         pull_count += 1
         pulls.append((start_frame, frame))
@@ -47,6 +50,7 @@ for pull in pulls:
 
     wrist_in_pull = wrist_y[start:end]
     bar_height = np.mean(wrist_in_pull)     # average height of the pull up bar
+    torso_in_pull = np.mean(torso_length[start:end])
 
     required_height = bar_height - HEAD_ABOVE_BAR_MIN
 
@@ -57,7 +61,7 @@ for pull in pulls:
         result = "too low"
         reason = "ears not high enough above the bar"
 
-    print(f"Pull {start}-{end}: {result} ({reason})")
+    print(f"Pull {start}-{end}: {result} ({reason}) | torso {torso_in_pull:.0f}")
 
 plt.plot(shoulder_y, label="shoulders")
 plt.plot(ear_y, label="ears")
