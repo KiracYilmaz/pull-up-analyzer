@@ -52,6 +52,9 @@ for pull in pulls:
     bar_height = np.mean(wrist_in_pull)     # average height of the pull up bar
     torso_in_pull = np.mean(torso_length[start:end])
 
+    head_above_bar = bar_height - highest_ear              # in pixels
+    head_above_bar_torso = head_above_bar / torso_in_pull  # in torso lengths
+
     required_height = bar_height - HEAD_ABOVE_BAR_MIN
 
     if highest_ear < required_height:
@@ -61,7 +64,7 @@ for pull in pulls:
         result = "too low"
         reason = "ears not high enough above the bar"
 
-    print(f"Pull {start}-{end}: {result} ({reason}) | torso {torso_in_pull:.0f}")
+    print(f"Pull {start}-{end}: {result} | head above bar {head_above_bar_torso:.2f} torso lengths")
 
 plt.plot(shoulder_y, label="shoulders")
 plt.plot(ear_y, label="ears")
