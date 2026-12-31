@@ -6,7 +6,7 @@ import numpy as np
 UP_THRESHOLD = 2100
 DOWN_THRESHOLD = 2300
 
-HEAD_ABOVE_BAR_MIN = 210  # hand-picked from one video, replace with calibration later
+HEAD_ABOVE_BAR_MIN = 0.28  # torso lengths, from one video (full reps 0.31-0.33, half rep 0.25)
 
 pull_count = 0
 is_up = False
@@ -50,14 +50,13 @@ for pull in pulls:
 
     wrist_in_pull = wrist_y[start:end]
     bar_height = np.mean(wrist_in_pull)     # average height of the pull up bar
+    
     torso_in_pull = np.mean(torso_length[start:end])
 
     head_above_bar = bar_height - highest_ear              # in pixels
     head_above_bar_torso = head_above_bar / torso_in_pull  # in torso lengths
 
-    required_height = bar_height - HEAD_ABOVE_BAR_MIN
-
-    if highest_ear < required_height:
+    if head_above_bar_torso >= HEAD_ABOVE_BAR_MIN:
         result = "full rep"
         reason = "ears clearly above the bar"
     else:
