@@ -27,6 +27,8 @@ wrist_y = (keypoints[:, 9, 1] + keypoints[:, 10, 1])/2
 hip_y = (keypoints[:, 11, 1] + keypoints[:, 12, 1])/2
 torso_length = hip_y - shoulder_y
 
+shoulder_below_bar = (shoulder_y - wrist_y) / torso_length   # in torso lengths
+
 # Count a pull each time the shoulders go above the upper threshold and back below the lower threshold
 for frame, y in enumerate(shoulder_y):
     if not is_up and y < UP_THRESHOLD:  # crossed the upper threshold
@@ -75,4 +77,10 @@ plt.gca().invert_yaxis()
 plt.xlabel("frame")
 plt.ylabel("y")
 plt.title("Shoulders, ears and wrists")
+plt.show()
+
+plt.plot(shoulder_below_bar)
+plt.xlabel("frame")
+plt.ylabel("shoulders below bar (torso lengths)")
+plt.title("Shoulders relative to the bar")
 plt.show()
