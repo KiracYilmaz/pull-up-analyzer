@@ -232,3 +232,6 @@ __marimo__/
 
 # Extracted keypoints
 *.npy
+
+# Editor settings
+.vscode/
