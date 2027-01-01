@@ -1,0 +1,1 @@
+Put your own pull-up video here (e.g. pullup.MOV). Video and keypoint files are not tracked by Git.
